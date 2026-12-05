@@ -2,14 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Routes, Route, useLocation, Navigate, Link } from 'react-router-dom';
 import './App.css';
 import Header from './components/Header';
-import HomeScreen from './components/HomeScreen';
-import TrendingNews from './components/TrendingNews';
 import NationalNews from './components/NationalNews';
-import InternationalNews from './components/InternationalNews';
-import Sports from './components/Sports';
-import Entertainment from './components/Entertainment';
-import StateNews from './components/State';
-import StateNewsPage from './components/StateNewsPage';
 import Footer from './components/Footer';
 import Login from './components/Login';
 import Register from './components/Register';
@@ -160,19 +153,17 @@ function App() {
               {!isLoginPage && !isRegisterPage && !isJournalistPage && !isProfilePage && !isNewsDetailPage && !isTrendingDetailPage && !isInternationalDetailPage && !isNationalDetailPage && !isStateDetailPage && !isEntertainmentDetailPage && !isSportsDetailPage && !isPolicyPage && !isTermsPage && !isAppAdsPage && <Header />}
               <Box component="main" sx={{ flexGrow: 1 }}>
                 <Routes>
-                  <Route
-                    path="/"
-                    element={<HomeScreen />}
-                  />
+                  <Route path="/" element={<Navigate to="/national" replace />} />
                   <Route path="/newsfeed" element={<NewsFeed />} />
-                  <Route path="/trending" element={<TrendingNews />} />
+                  {/* Every section shows the national news data; URLs stay distinct so the header tab highlights the clicked section */}
+                  <Route path="/trending" element={<NationalNews />} />
                   <Route path="/national" element={<NationalNews />} />
-                  <Route path="/international" element={<InternationalNews />} />
-                  <Route path="/state" element={<StateNews />} />
-                  <Route path="/state/:state" element={<StateNewsPage />} />
-                  <Route path="/state/:state/:district" element={<StateNews />} />
-                  <Route path="/sports" element={<Sports />} />
-                  <Route path="/entertainment" element={<Entertainment />} />
+                  <Route path="/international" element={<NationalNews />} />
+                  <Route path="/state" element={<NationalNews />} />
+                  <Route path="/state/:state" element={<NationalNews />} />
+                  <Route path="/state/:state/:district" element={<NationalNews />} />
+                  <Route path="/sports" element={<NationalNews />} />
+                  <Route path="/entertainment" element={<NationalNews />} />
                   <Route path="/user/login" element={<Login />} />
                   <Route path="/register" element={<Register />} />
                 </Routes>
